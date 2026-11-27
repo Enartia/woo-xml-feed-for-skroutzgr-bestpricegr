@@ -20,7 +20,7 @@ class FeedGenerator {
             wp_mkdir_p( wp_upload_dir()['basedir'] . '/best-price' );
         }
         if ( ! file_exists( wp_upload_dir()['basedir'] . '/best-price/bp.xml' ) ) {
-            touch( wp_upload_dir()['basedir'] . '/best-price/bp.xml' );
+            file_put_contents( wp_upload_dir()['basedir'] . '/best-price/bp.xml', '' );
         }
         if ( file_exists( wp_upload_dir()['basedir'] . '/best-price/bp.xml' ) ) {
             $xmlFileBestprice = wp_upload_dir()['basedir'] . '/best-price/bp.xml';
@@ -28,7 +28,7 @@ class FeedGenerator {
             echo "Could not create Bestprice file.";
         }
 
-        $now = date( 'Y-n-j G:i' );
+        $now = gmdate( 'Y-n-j G:i' );
 
         $xmlBestprice = new FeedSimpleXMLElement( '<?xml version="1.0" encoding="utf-8"?><webstore/>' );
         $xmlBestprice->addChild( 'date', "$now" );
@@ -44,7 +44,7 @@ class FeedGenerator {
         }
 
         if ( ! file_exists( wp_upload_dir()['basedir'] . '/skroutz/skroutz.xml' ) ) {
-            touch( wp_upload_dir()['basedir'] . '/skroutz/skroutz.xml' );
+            file_put_contents( wp_upload_dir()['basedir'] . '/skroutz/skroutz.xml', '' );
         }
 
         if ( file_exists( wp_upload_dir()['basedir'] . '/skroutz/skroutz.xml' ) ) {
@@ -228,20 +228,22 @@ class FeedGenerator {
             } while ( $i <= $result->max_num_pages );
         }
         catch ( \Exception $e ) {
-            echo 'Caught exception: ', $e->getMessage(), "\n";
+            echo 'Caught exception: ', esc_html( $e->getMessage() ), "\n";
         }
 
         /**** end processes of xml creation  */
-        echo '</br>' . __( 'SUCCESSFUL CREATION OF Skroutz XML', Plugin::textdomain() ) . '</br>';
-        $xmlSkroutz->saveXML( $xmlFileSkroutz );
-        echo __( 'The file is located at', Plugin::textdomain() ) . ' <a href="' . wp_upload_dir()['baseurl'] . '/skroutz/skroutz.xml" target="_blank">' . wp_upload_dir()['baseurl'] . '/skroutz/skroutz.xml</a>';
+        $upload_baseurl = wp_upload_dir()['baseurl'];
 
-        echo '</br>' . __( 'SUCCESSFUL CREATION OF BestPrice XML', Plugin::textdomain() ) . '</br>';
+        echo '</br>' . esc_html__( 'SUCCESSFUL CREATION OF Skroutz XML', Plugin::textdomain() ) . '</br>';
+        $xmlSkroutz->saveXML( $xmlFileSkroutz );
+        echo esc_html__( 'The file is located at', Plugin::textdomain() ) . ' <a href="' . esc_url( $upload_baseurl . '/skroutz/skroutz.xml' ) . '" target="_blank">' . esc_html( $upload_baseurl . '/skroutz/skroutz.xml' ) . '</a>';
+
+        echo '</br>' . esc_html__( 'SUCCESSFUL CREATION OF BestPrice XML', Plugin::textdomain() ) . '</br>';
 
         $xmlBestprice->saveXML( $xmlFileBestprice );
-        echo __( 'The file is located at', Plugin::textdomain() ) . ' <a href="' . wp_upload_dir()['baseurl'] . '/best-price/bp.xml" target="_blank">' . wp_upload_dir()['baseurl'] . '/best-price/bp.xml</a>';
+        echo esc_html__( 'The file is located at', Plugin::textdomain() ) . ' <a href="' . esc_url( $upload_baseurl . '/best-price/bp.xml' ) . '" target="_blank">' . esc_html( $upload_baseurl . '/best-price/bp.xml' ) . '</a>';
 
-        update_option( 'last_update', date( 'd-m-Y H:i' ) );
+        update_option( 'last_update', gmdate( 'd-m-Y H:i' ) );
 
         return $xml_rows;
     }
@@ -575,7 +577,7 @@ class FeedGenerator {
         $xml_rows[ $product_id ]['category_path'] = $category_path;
         $title                                    = str_replace( "'", " ", $prod->get_title() );
         $title                                    = str_replace( "&", "+", $title );
-        $title                                    = strip_tags( $title );
+        $title                                    = wp_strip_all_tags( $title );
         if ( $split_color_variation ) {
             $xml_rows[ $product_id ]['title'] = $title . ' ' . $colorTerm->name;
             $xml_rows[ $product_id ]['link']  = $variable_extra['link'];

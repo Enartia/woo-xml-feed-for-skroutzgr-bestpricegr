@@ -2,11 +2,11 @@
 Plugin URI: https://www.papaki.com
 Description: XML feed creator for Skroutz & Best Price
 Requires at least: 4.7
-Tested up to: 5.9.1
+Tested up to: 7.2
 Stable tag: 1.7.0.1
 Contributors: enartia,g.georgopoulos,georgekapsalakis,akatopodis
 Author URI: https://www.papaki.com
-WC tested up to: 6.2.1
+WC tested up to: 11.3.1
 Tags: ecommerce, e-commerce,  wordpress ecommerce, xml, feed
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -112,6 +112,9 @@ In order to have the description Tag in your xml, you have to add the descriptio
 
 = Version 1.7.0.1 =
 Password-protected products and products hidden from the catalog are no longer included in the feeds.
+Tested with WordPress 7.2 and WooCommerce 11.3.1.
+The settings page loads WooCommerce's bundled selectWoo instead of select2 from a CDN, and its scripts load from files.
+Plugin Check fixes: escaped output on the admin pages and sanitized settings.
 
 = Version 1.7.0.0 =
 Code refactoring.

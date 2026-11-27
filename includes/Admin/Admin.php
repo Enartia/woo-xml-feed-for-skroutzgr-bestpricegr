@@ -18,7 +18,6 @@ class Admin {
     protected function init(): void {
         add_action( 'admin_menu', [ $this, 'admin_menu' ] );
         add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_admin_scripts' ] );
-        add_action( 'admin_head', [ $this, 'select2jquery_inline' ] );
 
         PluginMainPage::get_instance();
         CreateXMLFeedsPage::get_instance();
@@ -46,52 +45,8 @@ class Admin {
             return;
         }
 
-        wp_register_script( 'select2', "https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js", null, false );
-        wp_register_style( 'select2', "https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css", null, false );
-
-        wp_enqueue_style( 'select2' );
-        wp_enqueue_script( 'select2' );
-    }
-
-    public function select2jquery_inline(): void {
-        // Select2 is enqueued only on this plugin's admin pages (see enqueue_admin_scripts()).
-        // Mirror that gate here so the inline .select2() call never runs on a screen without
-        // the library, where it throws "select2 is not a function".
-        $screen = get_current_screen();
-        if ( ! $screen || strpos( $screen->id, Plugin::key() ) === false ) {
-            return;
-        }
-        ?>
-        <style type="text/css">
-            #main {
-                height: 100%;
-            }
-
-            .autocomplete {
-                width: 350px;
-            }
-
-            .gtin select {
-                width: 150px;
-            }
-
-            .tablenav.top #doaction,
-            #doaction2,
-            #post-query-submit {
-                margin: 0px 4px 0 4px;
-            }
-
-            .select2-search.select2-search--inline {}
-
-        </style>
-        <script type='text/javascript'>
-
-            jQuery(function ($) {
-                $('.skroutz_bestprice.form-table select').select2();
-
-            });
-
-        </script>
-        <?php
+        wp_enqueue_style( 'woocommerce_admin_styles' );
+        wp_enqueue_style( 'skroutz-bestprice-admin', Plugin::url( 'assets/css/admin.css' ), [], Plugin::version() );
+        wp_enqueue_script( 'skroutz-bestprice-admin', Plugin::url( 'assets/js/admin.js' ), [ 'jquery', 'selectWoo' ], Plugin::version(), true );
     }
 }
