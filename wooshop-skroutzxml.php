@@ -4,6 +4,7 @@
   Plugin URI: https://www.papaki.com
   Description: XML feed creator for Skroutz & BestPrice
   Version: 1.7.0.1
+  Requires PHP: 7.4
   Author: Papaki
   Author URI: https://www.papaki.com
   License: GPLv3 or later

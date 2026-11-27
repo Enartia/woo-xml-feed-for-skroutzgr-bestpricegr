@@ -38,6 +38,8 @@ class PluginMainPage {
         $attribute_taxonomies = wc_get_attribute_taxonomies();
         $taxonomies           = get_taxonomies();
         $meta_keys            = get_meta_keys();
+        // The "-Default-" and "-Empty-" options below read the value the last loop left behind; start it defined for shops with no meta keys or attributes.
+        $selected = false;
 
         echo '<form method="post" action="options.php">';
         settings_fields( 'skroutz-group' );
