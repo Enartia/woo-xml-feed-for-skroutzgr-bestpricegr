@@ -30,7 +30,7 @@ class CreateXMLFeedsPage {
 
     public function render(): void {
         echo '<div>';
-        echo '<h2>' . __( 'Create Feeds for Skroutz and Bestprice', Plugin::textdomain() ) . '</h2>';
+        echo '<h2>' . esc_html__( 'Create Feeds for Skroutz and Bestprice', Plugin::textdomain() ) . '</h2>';
         echo '</div>';
 
         settings_fields( 'skroutz-group' );

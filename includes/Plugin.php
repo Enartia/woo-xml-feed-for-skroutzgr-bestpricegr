@@ -120,6 +120,17 @@ class Plugin {
     }
 
     /**
+     * Return the version of the plugin, read from the plugin header.
+     *
+     * @return string
+     */
+    public static function version(): string {
+        $data = get_file_data( self::file(), [ 'Version' => 'Version' ] );
+
+        return $data['Version'];
+    }
+
+    /**
      * Return the path of the plugin.
      *
      * @param string $append The string to append to the path.

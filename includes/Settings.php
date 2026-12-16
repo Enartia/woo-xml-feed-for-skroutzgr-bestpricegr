@@ -18,13 +18,13 @@ class Settings {
     public function register_settings(): void {
         register_setting( 'skroutz-group', 'instockavailability', [ 'sanitize_callback' => [ $this, 'sanitize_options' ] ] );
         register_setting( 'skroutz-group', 'ifoutofstock', [ 'sanitize_callback' => [ $this, 'sanitize_options' ] ] );
-        register_setting( 'skroutz-group', 'include_tax' );
-        register_setting( 'skroutz-group', 'group_variations' );
+        register_setting( 'skroutz-group', 'include_tax', [ 'sanitize_callback' => [ $this, 'sanitize_options' ] ] );
+        register_setting( 'skroutz-group', 'group_variations', [ 'sanitize_callback' => [ $this, 'sanitize_options' ] ] );
         register_setting( 'skroutz-group', 'features', [ 'sanitize_callback' => [ $this, 'sanitize_options_multi' ] ] );
         register_setting( 'skroutz-group', 'skroutz_atts_color', [ 'sanitize_callback' => [ $this, 'sanitize_options' ] ] );
         register_setting( 'skroutz-group', 'skroutz_atts_manuf', [ 'sanitize_callback' => [ $this, 'sanitize_options' ] ] );
         register_setting( 'skroutz-group', 'skroutz_atts_size', [ 'sanitize_callback' => [ $this, 'sanitize_options' ] ] );
-        register_setting( 'skroutz-group', 'enable_gtin' );
+        register_setting( 'skroutz-group', 'enable_gtin', [ 'sanitize_callback' => [ $this, 'sanitize_options' ] ] );
         register_setting( 'skroutz-group', 'gtin_label', [ 'sanitize_callback' => [ $this, 'sanitize_options' ] ] );
         register_setting( 'skroutz-group', 'gtin_value', [ 'sanitize_callback' => [ $this, 'sanitize_options' ] ] );
         register_setting( 'skroutz-group', 'exclude_cats', [ 'sanitize_callback' => [ $this, 'sanitize_options_multi' ] ] );

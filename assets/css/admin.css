@@ -1,0 +1,24 @@
+#main {
+    height: 100%;
+}
+
+.autocomplete {
+    width: 350px;
+}
+
+.gtin select {
+    width: 150px;
+}
+
+.tablenav.top #doaction,
+#doaction2,
+#post-query-submit {
+    margin: 0px 4px 0 4px;
+}
+
+.select2-search.select2-search--inline {}
+
+#drop_down1 + .select2-container,
+#drop_down2 + .select2-container {
+    min-width: 350px;
+}
